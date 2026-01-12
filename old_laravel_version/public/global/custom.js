@@ -1,0 +1,1 @@
+ console.log("jQuery version:", typeof jQuery !== 'undefined' ? jQuery.fn.jquery : 'jQuery NOT loaded');

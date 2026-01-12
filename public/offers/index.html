@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offre E-commerce & Facebook Ads – Tappti Consulting</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      padding-top: 80px;
+      /* hauteur navbar */
+    }
+
+    body {
+      background: #0b1220;
+      color: #ffffff;
+    }
+
+    .hero {
+      padding: 80px 20px;
+    }
+
+    .badge-offer {
+      background: #ffb703;
+      color: #000;
+      font-weight: 800;
+    }
+
+    .card {
+      border-radius: 20px;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #adb5bd;
+    }
+
+    .new-price {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #00ffb3;
+    }
+
+    .cta {
+      background: #00c853;
+      border: none;
+      font-size: 1.2rem;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .navbar .nav-link.active {
+      color: #00ffb3 !important;
+      font-weight: 700;
+    }
+
+    @media (max-width: 991px) {
+      .navbar-collapse {
+        background: #0b1220;
+        padding: 1rem;
+        border-radius: 12px;
+        animation: slideDown 0.3s ease;
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    [dir="rtl"] {
+      text-align: right;
+    }
+
+    [dir="rtl"] .navbar-nav {
+      margin-right: auto;
+      margin-left: 0;
+    }
+
+    [dir="rtl"] .whatsapp-float {
+      right: auto;
+      left: 20px;
+    }
+  </style>
+  <script>
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll(".navbar .nav-link");
+
+    window.addEventListener("scroll", () => {
+      let scrollY = window.pageYOffset + 120;
+
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.offsetHeight;
+        const sectionId = section.getAttribute("id");
+
+        if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+          navLinks.forEach(link => link.classList.remove("active"));
+          const activeLink = document.querySelector(`.navbar a[href="#${sectionId}"]`);
+          if (activeLink) activeLink.classList.add("active");
+        }
+      });
+    });
+  </script>
+  <script>
+    // Date de fin promo
+    const promoEnd = new Date("2026-01-25T23:59:59").getTime();
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const diff = promoEnd - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").innerHTML = "Promo terminée";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+      document.getElementById("countdown").innerHTML =
+        `${days}j ${hours}h ${minutes}m`;
+    }, 1000);
+  </script>
+  <script>
+    function setLang(lang) {
+      if (lang === 'ar') {
+        document.documentElement.setAttribute("lang", "ar");
+        document.body.style.direction = "rtl";
+        alert("Version Arabe à compléter (contenu prêt si tu veux)");
+      } else {
+        document.documentElement.setAttribute("lang", "fr");
+        document.body.style.direction = "ltr";
+      }
+    }
+  </script>
+
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.body.dir = lang === "ar" ? "rtl" : "ltr";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+
+      localStorage.setItem("lang", lang);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setLang(localStorage.getItem("lang") || "fr");
+    });
+  </script>
+
+  <script>
+    const translations = {
+      fr: {
+        // MENU
+        menu_offer: "Offre",
+        menu_price: "Prix",
+        menu_examples: "Exemples",
+        menu_register: "Inscription",
+        menu_whatsapp: "WhatsApp",
+
+        // HERO
+        hero_title: "🔥 Offre Spéciale Digitalisation",
+        hero_subtitle: "Site E-commerce + Publicité Facebook & Instagram",
+        promo_badge: "PROMO LIMITÉE",
+
+        // OFFRE
+        ecommerce_title: "🛒 Site E-commerce Professionnel",
+        fbads_title: "📢 Facebook & Instagram Ads",
+
+        // SECTIONS
+        examples_title: "🌐 Exemples de sites E-commerce",
+        examples_desc: "Choisissez le style de site que vous préférez",
+
+        register_title: "📝 Inscrivez-vous à l’offre",
+        register_desc: "Envoyez votre demande directement sur WhatsApp",
+
+        total_title: "💥 Offre complète à",
+        total_desc: "Site + Visibilité + Résultats",
+        // OFFER
+        ecom_title: "🛒 Site E-commerce Professionnel",
+        ecom_feat_1: "Design moderne & responsive",
+        ecom_feat_2: "Catalogue produits",
+        ecom_feat_3: "Paiement en ligne",
+        ecom_feat_4: "Gestion commandes & clients",
+        ecom_feat_5: "SEO de base",
+
+        ads_title: "📢 Facebook & Instagram Ads",
+        ads_old: "13,500 DT / jour",
+        ads_new: "9.000 DT / jour",
+        ads_total: "✔️ 30 jours — Total : 270 DT",
+        ads_feat_1: "Ciblage Tunisie",
+        ads_feat_2: "Création & gestion des campagnes",
+        ads_feat_3: "Optimisation quotidienne",
+        ads_feat_4: "Reporting des performances",
+
+        // TOTAL
+        total_title: "💥 Offre complète à",
+        total_desc: "Site + Visibilité + Résultats",
+
+        // EXAMPLES
+        examples_title: "🌐 Exemples de sites E-commerce",
+        examples_desc: "Choisissez le style de site que vous préférez",
+
+        example_mode: "Boutique Mode",
+        example_mode_desc: "Design moderne, idéal vêtements & accessoires",
+
+        example_beauty: "Beauté & Cosmétiques",
+        example_beauty_desc: "Design premium, focus images & branding",
+
+        example_tech: "High-Tech",
+        example_tech_desc: "Fiches produits détaillées et comparaisons",
+
+        example_food: "Alimentaire",
+        example_food_desc: "Commande rapide, livraison et menus clairs",
+
+        example_auto: "Pièces Auto",
+        example_auto_desc: "Recherche avancée et catégories techniques",
+
+        example_general: "Multi-produits",
+        example_general_desc: "Tout type de produits (Amazon-like)",
+
+        // FORM
+        form_title: "📝 Inscrivez-vous à l’offre",
+        form_desc: "Remplissez ce formulaire et envoyez votre demande directement sur WhatsApp",
+
+        label_name: "Nom & Prénom *",
+        label_phone: "Téléphone *",
+        label_company: "Nom de la société (optionnel)",
+        label_city: "Ville / Gouvernorat *",
+        label_activity: "Activité *",
+        label_social: "Lien Facebook/Instagram (optionnel)",
+        label_message: "Message (optionnel)",
+
+        btn_whatsapp: "📲 Envoyer sur WhatsApp",
+        btn_offer: "Voir l’offre",
+
+        form_note: "En cliquant sur “Envoyer”, WhatsApp s’ouvrira avec votre demande pré-remplie.",
+        menu_corporate: "Site Corporate",
+
+        corp_title: "🏢 Site Web Corporate / Entreprise",
+        corp_feat_1: "Design professionnel & moderne",
+        corp_feat_2: "Pages : Accueil, À propos, Services, Contact",
+        corp_feat_3: "Site responsive (mobile, tablette, PC)",
+        corp_feat_4: "Optimisation SEO de base",
+        corp_feat_5: "Formulaire de contact",
+        corp_feat_6: "Hébergement & nom de domaine (optionnel)",
+        corp_note: "Idéal pour entreprises, cabinets, sociétés et institutions",
+        corp_oil_title: "Corporate Pétrolier / Énergie",
+        corp_oil_desc: "Site institutionnel pour sociétés pétrolières et énergétiques",
+
+        corp_academy_title: "Corporate Academy / Formation",
+        corp_academy_desc: "Site professionnel pour centres de formation et académies",
+
+        corp_services_title: "Corporate Services",
+        corp_services_desc: "Site vitrine pour entreprises de services et sociétés"
+
+
+      },
+
+      ar: {
+        // MENU
+        menu_offer: "العرض",
+        menu_price: "السعر",
+        menu_examples: "نماذج",
+        menu_register: "التسجيل",
+        menu_whatsapp: "واتساب",
+
+        // HERO
+        hero_title: "🔥 عرض خاص للرقمنة",
+        hero_subtitle: "موقع تجارة إلكترونية + إعلانات فيسبوك وإنستغرام",
+        promo_badge: "عرض محدود",
+
+        // OFFRE
+        ecommerce_title: "🛒 موقع تجارة إلكترونية احترافي",
+        fbads_title: "📢 إعلانات فيسبوك وإنستغرام",
+
+        // SECTIONS
+        examples_title: "🌐 أمثلة لمواقع التجارة الإلكترونية",
+        examples_desc: "اختر تصميم الموقع الذي يناسبك",
+
+        register_title: "📝 سجّل في العرض",
+        register_desc: "أرسل طلبك مباشرة عبر واتساب",
+
+        total_title: "💥 العرض الكامل بسعر",
+        total_desc: "موقع + ظهور + نتائج",
+        // OFFER
+        ecom_title: "🛒 موقع تجارة إلكترونية احترافي",
+        ecom_feat_1: "تصميم عصري ومتجاوب",
+        ecom_feat_2: "كتالوج المنتجات",
+        ecom_feat_3: "الدفع عبر الإنترنت",
+        ecom_feat_4: "إدارة الطلبات والعملاء",
+        ecom_feat_5: "تهيئة SEO أساسية",
+
+        ads_title: "📢 إعلانات فيسبوك وإنستغرام",
+        ads_old: "13,500 د.ت / يوم",
+        ads_new: "9.000 د.ت / يوم",
+        ads_total: "✔️ 30 يوم — المجموع : 270 د.ت",
+        ads_feat_1: "استهداف داخل تونس",
+        ads_feat_2: "إنشاء وإدارة الحملات",
+        ads_feat_3: "تحسين يومي",
+        ads_feat_4: "تقارير الأداء",
+
+        // TOTAL
+        total_title: "💥 العرض الكامل بسعر",
+        total_desc: "موقع + ظهور + نتائج",
+
+        // EXAMPLES
+        examples_title: "🌐 أمثلة لمواقع التجارة الإلكترونية",
+        examples_desc: "اختر تصميم الموقع الذي يناسب نشاطك",
+
+        example_mode: "متجر ملابس",
+        example_mode_desc: "تصميم عصري مناسب للأزياء",
+
+        example_beauty: "تجميل ومواد تجميل",
+        example_beauty_desc: "تصميم فاخر يركز على الصور",
+
+        example_tech: "تقنيات عالية",
+        example_tech_desc: "مواصفات ومقارنات تفصيلية",
+
+        example_food: "منتجات غذائية",
+        example_food_desc: "طلب سريع وخدمة توصيل",
+
+        example_auto: "قطع غيار سيارات",
+        example_auto_desc: "بحث متقدم وتصنيفات تقنية",
+
+        example_general: "متجر متعدد المنتجات",
+        example_general_desc: "جميع أنواع المنتجات",
+
+        // FORM
+        form_title: "📝 سجل في العرض",
+        form_desc: "املأ النموذج وأرسل طلبك مباشرة عبر واتساب",
+
+        label_name: "الاسم واللقب *",
+        label_phone: "رقم الهاتف *",
+        label_company: "اسم الشركة (اختياري)",
+        label_city: "المدينة / الولاية *",
+        label_activity: "النشاط *",
+        label_social: "رابط فيسبوك / إنستغرام (اختياري)",
+        label_message: "رسالة (اختياري)",
+
+        btn_whatsapp: "📲 إرسال عبر واتساب",
+        btn_offer: "عرض التفاصيل",
+
+        form_note: "بالضغط على إرسال سيتم فتح واتساب تلقائياً.",
+        menu_corporate: "موقع شركة",
+
+        corp_title: "🏢 موقع ويب احترافي للشركات",
+        corp_feat_1: "تصميم احترافي وعصري",
+        corp_feat_2: "صفحات: الرئيسية، من نحن، الخدمات، اتصل بنا",
+        corp_feat_3: "موقع متجاوب مع الهاتف والكمبيوتر",
+        corp_feat_4: "تهيئة SEO أساسية",
+        corp_feat_5: "نموذج تواصل",
+        corp_feat_6: "استضافة واسم نطاق (اختياري)",
+        corp_note: "مناسب للشركات والمؤسسات والمكاتب المهنية",
+        corp_oil_title: "موقع شركات بترول وطاقة",
+        corp_oil_desc: "موقع مؤسسي لشركات الطاقة والبترول",
+
+        corp_academy_title: "موقع أكاديمية / تكوين",
+        corp_academy_desc: "موقع احترافي لمراكز التكوين والأكاديميات",
+
+        corp_services_title: "موقع شركات خدمات",
+        corp_services_desc: "موقع تعريفي لشركات الخدمات والمؤسسات"
+
+
+      }
+    };
+  </script>
+
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top"
+    style="background:#0b1220; border-bottom:1px solid #1f2937;">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <img src="assets/logo_consulting.png" height="30" alt="Tappti">
+
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+
+
+
+          <li class="nav-item">
+            <a class="nav-link" href="#offre" data-i18n="menu_offer"></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#prix" data-i18n="menu_price"></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#examples" data-i18n="menu_examples"></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#inscription" data-i18n="menu_register"></a>
+          </li>
+
+
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero text-center" id="offre">
+    <img src="assets/logo_consulting.png" height="60" class="mb-3" alt="Tappti Consulting">
+    <h1 class="fw-bold" data-i18n="hero_title"></h1>
+    <p class="lead" data-i18n="hero_subtitle"></p>
+    <span class="badge badge-offer px-4 py-2 mt-2" data-i18n="promo_badge"></span>
+
+    ⏱️ <span id="countdown"></span>
+  </section>
+
+  <!-- OFFER CONTENT -->
+  <section class="container mb-5" id="prix">
+    <div class="row g-4">
+
+      <!-- SITE -->
+      <div class="col-md-6">
+        <div class="card p-4 text-dark h-100">
+          <h4 data-i18n="ecom_title"></h4>
+          <p class="old-price">4 500 DT</p>
+          <p class="new-price">2 500 DT</p>
+          <ul>
+            <li data-i18n="ecom_feat_1"></li>
+            <li data-i18n="ecom_feat_2"></li>
+            <li data-i18n="ecom_feat_3"></li>
+            <li data-i18n="ecom_feat_4"></li>
+            <li data-i18n="ecom_feat_5"></li>
+          </ul>
+
+        </div>
+      </div>
+
+
+      <!-- FACEBOOK ADS -->
+      <div class="col-md-6">
+        <div class="card p-4 text-dark h-100">
+          <h4 data-i18n="ads_title"></h4>
+          <p class="old-price" data-i18n="ads_old"></p>
+          <p class="new-price" data-i18n="ads_new"></p>
+          <p class="fw-semibold mt-2" data-i18n="ads_total"></p>
+          <ul>
+            <li data-i18n="ads_feat_1"></li>
+            <li data-i18n="ads_feat_2"></li>
+            <li data-i18n="ads_feat_3"></li>
+            <li data-i18n="ads_feat_4"></li>
+          </ul>
+
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TOTAL -->
+  <section class="container text-center mb-5">
+    <h2 class="fw-bold">💥 Offre complète à</h2>
+    <div class="new-price">2 770 DT</div>
+    <p class="text-muted mt-2">Site + Visibilité + Résultats</p>
+  </section>
+  <!-- SITE WEB CORPORATE -->
+  <section class="container mb-5" id="corporate">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card p-4 p-md-5 text-dark h-100">
+          <h4 class="fw-bold mb-2" data-i18n="corp_title"></h4>
+
+          <p class="old-price">3 500 DT</p>
+          <p class="new-price">1 800 DT</p>
+
+          <ul class="mt-3">
+            <li data-i18n="corp_feat_1"></li>
+            <li data-i18n="corp_feat_2"></li>
+            <li data-i18n="corp_feat_3"></li>
+            <li data-i18n="corp_feat_4"></li>
+            <li data-i18n="corp_feat_5"></li>
+            <li data-i18n="corp_feat_6"></li>
+          </ul>
+
+          <p class="mt-3 fw-semibold text-success" data-i18n="corp_note"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CTA -->
+  <section class="text-center mb-5">
+    <a href="https://wa.me/21658886002" class="btn btn-lg cta px-5">
+      📲 Contactez-nous sur WhatsApp
+    </a>
+    <p class="mt-3">
+      🌐 <a href="https://www.tappti.com" class="text-info">www.tappti.com</a> |
+      ✉️ <a href="mailto:commercial@tappti.com" class="text-info">commercial@tappti.com</a>
+    </p>
+  </section>
+  <section class="container mb-5" id="examples">
+    <div class="text-center mb-4">
+      <h2 class="fw-bold">🌐 Exemples de sites E-commerce</h2>
+      <p class="text-muted">
+        Choisissez le style de site que vous préférez (design, structure, expérience)
+      </p>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- EXEMPLE 1 -->
+      <div class="col-md-4">
+        <label class="card h-100 shadow-sm text-dark">
+          <img src="assets/modes.png" class="card-img-top" alt="Ecommerce Mode">
+          <div class="card-body">
+            <input type="radio" name="example" value="E-commerce Mode (Fashion / Vêtements)" required>
+            <h5 class="mt-2 fw-bold">Boutique Mode</h5>
+            <p class="text-muted small">
+              Design moderne, produits en grille, idéal vêtements & accessoires
+            </p>
+          </div>
+        </label>
+      </div>
+
+      <!-- EXEMPLE 2 -->
+      <div class="col-md-4">
+        <label class="card h-100 shadow-sm text-dark">
+          <img src="assets/beauty.png" class="card-img-top" alt="Ecommerce Beauté">
+          <div class="card-body">
+            <input type="radio" name="example" value="E-commerce Beauté (Cosmétiques / Parfum)">
+            <h5 class="mt-2 fw-bold">Beauté & Cosmétiques</h5>
+            <p class="text-muted small">
+              Design premium, focus images & branding
+            </p>
+          </div>
+        </label>
+      </div>
+
+      <!-- EXEMPLE 3 -->
+      <div class="col-md-4">
+        <label class="card h-100 shadow-sm text-dark">
+          <img src="assets/electronics.png" class="card-img-top" alt="Ecommerce High-Tech">
+          <div class="card-body">
+            <input type="radio" name="example" value="E-commerce High-Tech / Électronique">
+            <h5 class="mt-2 fw-bold">High-Tech</h5>
+            <p class="text-muted small">
+              Fiches produits détaillées, comparaisons, specs
+            </p>
+          </div>
+        </label>
+      </div>
+
+      <!-- EXEMPLE 4 -->
+      <div class="col-md-4">
+        <label class="card h-100 shadow-sm text-dark">
+          <img src="assets/food.png" class="card-img-top" alt="Ecommerce Alimentaire">
+          <div class="card-body">
+            <input type="radio" name="example" value="E-commerce Alimentaire / Restaurant">
+            <h5 class="mt-2 fw-bold">Alimentaire</h5>
+            <p class="text-muted small">
+              Commande rapide, livraison, menus clairs
+            </p>
+          </div>
+        </label>
+      </div>
+
+      <!-- EXEMPLE 5 -->
+      <div class="col-md-4">
+        <label class="card h-100 shadow-sm text-dark">
+          <img src="assets/auto.png" class="card-img-top" alt="Ecommerce Pièces Auto">
+          <div class="card-body">
+            <input type="radio" name="example" value="E-commerce Pièces Auto">
+            <h5 class="mt-2 fw-bold">Pièces Auto</h5>
+            <p class="text-muted small">
+              Recherche avancée, catégories techniques
+            </p>
+          </div>
+        </label>
+      </div>
+
+      <!-- EXEMPLE 6 -->
+      <div class="col-md-4">
+        <label class="card h-100 shadow-sm text-dark">
+          <img src="assets/general.png" class="card-img-top" alt="Ecommerce Général">
+          <div class="card-body">
+            <input type="radio" name="example" value="E-commerce Général / Multi-produits">
+            <h5 class="mt-2 fw-bold">Multi-produits</h5>
+            <p class="text-muted small">
+              Amazon-like, tout type de produits
+            </p>
+          </div>
+        </label>
+      </div>
+      <!-- EXEMPLE CORPORATE PETROLIER -->
+      <div class="col-md-4">
+        <label class="card h-100 shadow-sm text-dark">
+          <img src="assets/corporate-oil.png" class="card-img-top" alt="Site Corporate Pétrolier">
+          <div class="card-body">
+            <input type="radio" name="example" value="Site Corporate – Pétrolier / Énergie" required>
+            <h5 class="mt-2 fw-bold" data-i18n="corp_oil_title"></h5>
+            <p class="text-muted small" data-i18n="corp_oil_desc"></p>
+          </div>
+        </label>
+      </div>
+      <!-- EXEMPLE CORPORATE ACADEMY -->
+      <div class="col-md-4">
+        <label class="card h-100 shadow-sm text-dark">
+          <img src="assets/corporate-academy.png" class="card-img-top" alt="Site Corporate Academy">
+          <div class="card-body">
+            <input type="radio" name="example" value="Site Corporate – Academy / Formation">
+            <h5 class="mt-2 fw-bold" data-i18n="corp_academy_title"></h5>
+            <p class="text-muted small" data-i18n="corp_academy_desc"></p>
+          </div>
+        </label>
+      </div>
+      <!-- EXEMPLE CORPORATE SERVICES -->
+      <div class="col-md-4">
+        <label class="card h-100 shadow-sm text-dark">
+          <img src="assets/corporate-services.png" class="card-img-top" alt="Site Corporate Services">
+          <div class="card-body">
+            <input type="radio" name="example" value="Site Corporate – Services / Entreprise">
+            <h5 class="mt-2 fw-bold" data-i18n="corp_services_title"></h5>
+            <p class="text-muted small" data-i18n="corp_services_desc"></p>
+          </div>
+        </label>
+      </div>
+
+
+    </div>
+  </section>
+  <!-- INSCRIPTION (Formulaire -> WhatsApp) -->
+  <section class="container mb-5" id="inscription">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card p-4 p-md-5 text-dark">
+          <h3 class="fw-bold mb-2">📝 Inscrivez-vous à l’offre</h3>
+          <p class="text-muted mb-4">
+            Remplissez ce formulaire et envoyez votre demande directement sur WhatsApp.
+          </p>
+
+          <form id="waForm" onsubmit="sendToWhatsApp(event)">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Nom & Prénom *</label>
+                <input type="text" class="form-control" id="name" required placeholder="Ex: Mohamed Ben Ali">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Téléphone *</label>
+                <input type="tel" class="form-control" id="phone" required placeholder="Ex: 21698000000">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Nom de la société (optionnel)</label>
+                <input type="text" class="form-control" id="company" placeholder="Ex: Boutique XYZ">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Ville / Gouvernorat *</label>
+                <select class="form-select" id="city" required>
+                  <option value="">-- Sélectionnez votre ville --</option>
+                  <option>Ariana</option>
+                  <option>Beja</option>
+                  <option>Ben Arous</option>
+                  <option>Bizerte</option>
+                  <option>Gabès</option>
+                  <option>Gafsa</option>
+                  <option>Jendouba</option>
+                  <option>Kairouan</option>
+                  <option>Kasserine</option>
+                  <option>Kébili</option>
+                  <option>Le Kef</option>
+                  <option>Mahdia</option>
+                  <option>La Manouba</option>
+                  <option>Médenine</option>
+                  <option>Monastir</option>
+                  <option>Nabeul</option>
+                  <option>Sfax</option>
+                  <option>Sidi Bouzid</option>
+                  <option>Siliana</option>
+                  <option>Sousse</option>
+                  <option>Tataouine</option>
+                  <option>Tozeur</option>
+                  <option>Tunis</option>
+                  <option>Zaghouan</option>
+                </select>
+              </div>
+
+
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Activité *</label>
+                <select class="form-select" id="activity" required>
+                  <option value="">-- Sélectionnez votre activité --</option>
+                  <option>E-commerce général</option>
+                  <option>Boutique vêtements</option>
+                  <option>Boutique chaussures</option>
+                  <option>Cosmétiques & beauté</option>
+                  <option>Parfumerie</option>
+                  <option>Produits alimentaires</option>
+                  <option>Restaurant / Fast-food</option>
+                  <option>Pâtisserie / Boulangerie</option>
+                  <option>Épicerie</option>
+                  <option>Pharmacie / Parapharmacie</option>
+                  <option>Optique / Lunetterie</option>
+                  <option>Pièces auto</option>
+                  <option>Garage / Services auto</option>
+                  <option>Électroménager</option>
+                  <option>High-tech / Informatique</option>
+                  <option>Téléphonie mobile</option>
+                  <option>Meubles & décoration</option>
+                  <option>Immobilier</option>
+                  <option>Agence de voyage</option>
+                  <option>Formation / Coaching</option>
+                  <option>École / Centre de formation</option>
+                  <option>Cabinet médical</option>
+                  <option>Cabinet dentaire</option>
+                  <option>Laboratoire / Clinique</option>
+                  <option>Association / ONG</option>
+                  <option>Startup</option>
+                  <option>PME / Société commerciale</option>
+                  <option>Artisanat</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+
+
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Lien Facebook/Instagram (optionnel)</label>
+                <input type="url" class="form-control" id="social" placeholder="Ex: https://facebook.com/ma-page">
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Message (optionnel)</label>
+                <textarea class="form-control" id="message" rows="3"
+                  placeholder="Ex: Je veux lancer mon e-commerce rapidement..."></textarea>
+              </div>
+              <!-- EXEMPLES DE SITES E-COMMERCE -->
+
+
+              <div class="col-12 d-grid d-md-flex gap-2 mt-2">
+                <button type="submit" class="btn btn-success btn-lg px-4">
+                  📲 Envoyer sur WhatsApp
+                </button>
+                <a class="btn btn-outline-secondary btn-lg px-4" href="https://tappti.com/offers/" target="_blank">
+                  Voir l’offre
+                </a>
+              </div>
+
+              <div class="col-12">
+                <small class="text-muted">
+                  En cliquant sur “Envoyer”, WhatsApp s’ouvrira avec votre demande pré-remplie.
+                </small>
+              </div>
+
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <script>
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const company = document.getElementById('company').value.trim();
+      const city = document.getElementById('city').value.trim();
+      const activity = document.getElementById('activity').value.trim();
+      const social = document.getElementById('social').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const example = document.querySelector('input[name="example"]:checked').value;
+
+      // Numéro WhatsApp (Tunisie) - sans "+"
+      const waNumber = "21658681223";
+
+      const text =
+        `Bonjour Tappti Consulting 👋
+Je veux m’inscrire à l’offre Site E-commerce + Sponsoring.
+
+👤 Nom: ${name}
+📞 Téléphone: ${phone}
+🏢 Société: ${company || "-"}
+Exemple de site choisi : ${example}
+📍 Ville: ${city || "-"}
+🛍️ Activité/Produits: ${activity}
+🔗 Réseau social: ${social || "-"}
+📝 Message: ${message || "-"}
+
+Merci de me contacter pour démarrer ✅
+Lien offre: https://tappti.com/offers/`;
+
+      const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank");
+    }
+  </script>
+
+  <!-- FOOTER -->
+  <footer class="text-center text-muted pb-4">
+    © Tappti Consulting – Digital solutions that convert
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W75NSL44LL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W75NSL44LL');
+</script>
+
+
+
+</body>
+
+</html>
