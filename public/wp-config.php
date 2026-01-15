@@ -26,13 +26,13 @@ define('RSSSL_KEY', 'uz0nQmFvv8hGFZqahf4ZNin8IuFaLE8h7XQPkr9h5tZeqdR2xVT3YQb8FCU
 /** The name of the database for WordPress */
 define('WP_CACHE', true);
 define( 'WPCACHEHOME', '/home/tappti/public_html/public/wp-content/plugins/wp-super-cache/' );
-define( 'DB_NAME', 'tappti_wordpress' );
+define( 'DB_NAME', 'tappti' );
 
 /** Database username */
-define( 'DB_USER', 'tappti' );
+define( 'DB_USER', 'root' );
 
 /** Database password */
-define( 'DB_PASSWORD', 'AA2SOuZQ2cpD2VM' );
+define( 'DB_PASSWORD', '' );
 
 /** Database hostname */
 define( 'DB_HOST', 'localhost' );
